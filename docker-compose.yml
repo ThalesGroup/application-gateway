@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Thales Group
+# Copyright (c) 2027 Thales Group
 # This file is distributed under MIT license
 version: "3.3"
 services:
@@ -10,16 +10,15 @@ services:
             - "8443:8443"
             #- "7443:7443"
         environment:
-            # Mandatory: Provide the credentials before running
-            ADMIN_CONSOLE_USER: 
-            ADMIN_CONSOLE_PASSWORD: 
+            ADMIN_CONSOLE_USER: ${ADMIN_CONSOLE_USER:?set ADMIN_CONSOLE_USER in the .env file in this folder}
+            ADMIN_CONSOLE_PASSWORD: ${ADMIN_CONSOLE_PASSWORD:?set ADMIN_CONSOLE_PASSWORD in the .env file in this folder}
             ENABLE_SSL: "true"
         logging:
             driver: "json-file"
             options:
                 max-file: "5"
                 max-size: "50m"
-        restart: always 
+        restart: always
         #volumes:
             #- <source_directory_path>:/usr/local/thales/safeNetApplicationGateway/src/customPlugins
             #- /efs:/usr/local/thales/safeNetApplicationGateway/localstorage
