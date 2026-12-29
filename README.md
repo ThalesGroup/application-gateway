@@ -10,7 +10,7 @@ Install Docker-Compose
 
 - Run this command to download docker-compose
 
-$ sudo curl -L &quot;https://github.com/docker/compose/releases/download/1.29.1/docker-compose-$(uname -s)-$(uname -m)&quot;-o /usr/local/bin/docker-compose
+$ sudo curl -L "https://github.com/docker/compose/releases/download/1.29.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 
 - Apply executable permissions to the binary:
 
@@ -18,11 +18,11 @@ $ sudo chmod +x /usr/local/bin/docker-compose
 
 - Test the installation.
 
-$ docker-compose –version
+$ docker-compose --version
 
 # **Accessing the Image**
 
-To load the image the &#39;docker pull&#39; command should be used. The image name should be supplied with the pull command, along with a tag which corresponds to the image version number. For example:
+To load the image the 'docker pull' command should be used. The image name should be supplied with the pull command, along with a tag which corresponds to the image version number. For example:
 
 docker pull artifactory.thalesdigital.io/docker-public/application-gateway:latest
 
@@ -52,11 +52,11 @@ docker-compose.yml for application-gateway:
 
          environment:
 
-            # Mandatory: Provide the credentials before running
+            # Mandatory: set these in a .env file in the same folder (see below).
 
-            ADMIN_CONSOLE_USER:
+            ADMIN_CONSOLE_USER: ${ADMIN_CONSOLE_USER}
 
-            ADMIN_CONSOLE_PASSWORD:
+            ADMIN_CONSOLE_PASSWORD: ${ADMIN_CONSOLE_PASSWORD}
 
          logging:
 
@@ -74,6 +74,38 @@ The following environment variables are used for configuring login credentials f
 
 - ADMIN_CONSOLE_USER=... (mandatory)
 - ADMIN_CONSOLE_PASSWORD=... (mandatory)
+
+**Set the Admin Console credentials**
+
+The Admin Console user name and password are set in a file named `.env`, in the same folder as `docker-compose.yml`. Without them the Admin Console login stays closed.
+
+1. In the folder that contains `docker-compose.yml`, create the file:
+
+        nano .env
+
+2. Type these two lines with your own values. Do not put spaces around the equal sign:
+
+        ADMIN_CONSOLE_USER=myadmin
+        ADMIN_CONSOLE_PASSWORD=your-long-random-password
+
+3. Save the file and allow only your user to read it:
+
+        chmod 600 .env
+
+4. Start the agent:
+
+        docker-compose up -d
+
+5. Open `https://<server>:8443` and log in to the Admin Console with these values.
+
+If you cloned this repository, you can copy `.env.example` to `.env` instead of typing the lines.
+
+Notes:
+
+- The file name starts with a dot, so `ls` does not show it. Use `ls -a`.
+- The file contains the Admin Console password. Do not copy it to other systems or share it.
+- If the password contains `$`, `#` or a space, enclose the value in single quotes, for example `ADMIN_CONSOLE_PASSWORD='ab $cd#e'`, and check that you can log in.
+- If `docker-compose up` shows "variable is not set", or the Admin Console login is refused, the `.env` file is missing, is in another folder, or one of the two values is empty.
 
 The default port mapping are as-
 
