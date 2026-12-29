@@ -10,8 +10,9 @@ services:
             - "8443:8443"
             #- "7443:7443"
         environment:
-            ADMIN_CONSOLE_USER: ${ADMIN_CONSOLE_USER:?set ADMIN_CONSOLE_USER in the .env file in this folder}
-            ADMIN_CONSOLE_PASSWORD: ${ADMIN_CONSOLE_PASSWORD:?set ADMIN_CONSOLE_PASSWORD in the .env file in this folder}
+            # Mandatory: add the Admin Console user name and password to the .env file in this folder.
+            ADMIN_CONSOLE_USER: ${ADMIN_CONSOLE_USER}
+            ADMIN_CONSOLE_PASSWORD: ${ADMIN_CONSOLE_PASSWORD}
             ENABLE_SSL: "true"
         logging:
             driver: "json-file"

@@ -54,9 +54,9 @@ docker-compose.yml for application-gateway:
 
             # Mandatory: set these in a .env file in the same folder (see below).
 
-            ADMIN_CONSOLE_USER: ${ADMIN_CONSOLE_USER:?set ADMIN_CONSOLE_USER in the .env file in this folder}
+            ADMIN_CONSOLE_USER: ${ADMIN_CONSOLE_USER}
 
-            ADMIN_CONSOLE_PASSWORD: ${ADMIN_CONSOLE_PASSWORD:?set ADMIN_CONSOLE_PASSWORD in the .env file in this folder}
+            ADMIN_CONSOLE_PASSWORD: ${ADMIN_CONSOLE_PASSWORD}
 
          logging:
 
@@ -77,7 +77,7 @@ The following environment variables are used for configuring login credentials f
 
 **Set the Admin Console credentials**
 
-The Admin Console user name and password are set in a file named `.env`, in the same folder as `docker-compose.yml`. The container does not start without them.
+The Admin Console user name and password are set in a file named `.env`, in the same folder as `docker-compose.yml`. Without them the Admin Console login stays closed.
 
 1. In the folder that contains `docker-compose.yml`, create the file:
 
@@ -105,7 +105,7 @@ Notes:
 - The file name starts with a dot, so `ls` does not show it. Use `ls -a`.
 - The file contains the Admin Console password. Do not copy it to other systems or share it.
 - If the password contains `$`, `#` or a space, enclose the value in single quotes, for example `ADMIN_CONSOLE_PASSWORD='ab $cd#e'`, and check that you can log in.
-- If `docker-compose up` stops with "required variable ... is missing a value", the `.env` file is missing, is in another folder, or one of the two values is empty.
+- If `docker-compose up` shows "variable is not set", or the Admin Console login is refused, the `.env` file is missing, is in another folder, or one of the two values is empty.
 
 The default port mapping are as-
 
